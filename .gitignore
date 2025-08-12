@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.env
+token.json
+user_memory.json
+# venv
+.venv/
+# macOS
+.DS_Store
+# editor
+.vscode/
+.idea/
+# OAuth secret kept local
+client_secret.json
