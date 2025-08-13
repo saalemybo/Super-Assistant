@@ -13,4 +13,7 @@ payload = {
 
 print("POST /plan (no approval)...")
 r = requests.post("http://localhost:8000/plan", json=payload)
-print(json.dumps(r.json(), indent=2))
+print("Status:", r.status_code, r.headers.get("content-type"))
+print("Body (first 1000 chars):")
+print(r.text[:1000])
+

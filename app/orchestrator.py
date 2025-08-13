@@ -18,12 +18,13 @@ def run_plan(req: PlanRequest) -> PlanResponse:
     message = "Draft proposed."
     if req.approve or not diff.risky:
         for b in diff.creates:
-            calendar_tool.create_event(
-                title=b.title,
-                start_iso=b.start_iso,
-                end_iso=b.end_iso,
-                description="Planned by agent",
-            )
+            if not calendar_tool.find_agent_event(b.title, b.start_iso, b.end_iso):
+                calendar_tool.create_event(
+                    title=b.title,
+                    start_iso=b.start_iso,
+                    end_iso=b.end_iso,
+                    description="Planned by agent",
+                )
         if diff.risky and req.approve:
             message = "Applied with approval despite conflicts."
         else:
